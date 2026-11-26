@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Verify Reanimation Cycle on Edit",
+  "description": "Kiro IDE automation hook: runs pytest verification when AST synthesis, signal handling, or Kiro spec/steering files are modified.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "engine/**/*.py",
+      ".kiro/specs/**/*.yaml",
+      ".kiro/steering/**/*.md",
+      "test_reanimation_cycle.py"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python -m pytest -v test_reanimation_cycle.py"
+  }
+}

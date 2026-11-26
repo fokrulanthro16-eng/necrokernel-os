@@ -3,7 +3,7 @@
   "version": 1,
   "event": "process.fault",
   "when": "pre_execution",
-  "description": "Intercepts fatal faults (SIGSEGV, SIGBUS, SIGFPE, ZeroDivisionError, null deref, poisoned operand) from the worker process and routes the crash dump to the agent mesh.",
+  "description": "Hypervisor event-bus hook specification triggered after the worker's in-process Python signal/exception handler captures a fault (SIGSEGV, SIGBUS, SIGFPE, ZeroDivisionError, null deref, poisoned operand), routing the crash dump to the agent mesh.",
   "action": {
     "type": "route_to_agent_mesh",
     "pipeline": [
